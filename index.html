@@ -1,149 +1,510 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi CV</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Source Sans 3', sans-serif; background: #f5f5f0; color: #1a1a1a; min-height: 100vh; padding: 2rem 1rem; }
-    .cv-page { max-width: 860px; margin: 0 auto; background: #ffffff; border: 1px solid #ddd; border-radius: 4px; padding: 3rem; box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
-    .cv-header { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; padding-bottom: 2rem; border-bottom: 2px solid #1a1a1a; margin-bottom: 2.5rem; }
-    .cv-name { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 600; letter-spacing: -0.5px; line-height: 1.1; margin-bottom: 6px; }
-    .cv-role { font-size: 16px; color: #1a56a0; font-weight: 500; }
-    .cv-avatar { width: 90px; height: 90px; border-radius: 50%; background: #e8f0fb; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: #1a56a0; border: 2px solid #b3c9ee; flex-shrink: 0; }
-    .section { margin-bottom: 2.5rem; }
-    .section-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 600; margin-bottom: 1rem; padding-bottom: 6px; border-bottom: 1px solid #e0e0e0; }
-    .about-text { font-size: 15px; line-height: 1.8; color: #444; }
-    .video-wrapper { width: 100%; background: #000; border-radius: 8px; overflow: hidden; border: 1px solid #e0e0e0; }
-    .video-wrapper video { width: 100%; display: block; max-height: 480px; }
-    .video-caption { margin-top: 10px; font-size: 13px; color: #888; text-align: center; }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .project-card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 1.25rem; transition: border-color 0.2s, box-shadow 0.2s; }
-    .project-card:hover { border-color: #b3c9ee; box-shadow: 0 2px 12px rgba(26,86,160,0.08); }
-    .project-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .project-icon { width: 36px; height: 36px; border-radius: 8px; background: #e8f0fb; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
-    .project-name { font-size: 14px; font-weight: 500; }
-    .project-desc { font-size: 13px; color: #555; line-height: 1.6; margin-bottom: 12px; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-    .tag { background: #f0f0f0; border-radius: 4px; padding: 2px 8px; font-size: 11px; color: #555; }
-    .project-link { display: inline-block; margin-top: 10px; font-size: 12px; color: #1a56a0; text-decoration: none; font-weight: 500; }
-    .project-link:hover { text-decoration: underline; }
-    .cv-footer { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #aaa; }
-    .contact-links { display: flex; gap: 1.5rem; }
-    .contact-links a { color: #1a56a0; text-decoration: none; font-size: 13px; }
-    .contact-links a:hover { text-decoration: underline; }
-    @media (max-width: 600px) {
-      .cv-page { padding: 1.5rem; }
-      .cv-header { grid-template-columns: 1fr; }
-      .cv-avatar { display: none; }
-      .cv-name { font-size: 30px; }
-      .cv-footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Feliz Año Nuevo 2027! - Tarjeta Mágica de Hogwarts</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{hogwarts:{crimson:'#740001',crimsonDark:'#4d0001',gold:'#d4af37',goldLight:'#f3d87a',ink:'#2b1d12',midnight:'#0e1024'}},fontFamily:{magic:['Cinzel','serif'],parchment:['"Cormorant Garamond"','serif']}}}}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet">
+<style>
+body{min-height:100vh;background:radial-gradient(ellipse at top,#232a55,#0e1024 60%,#070812);color:#fbf4e4}
+.wax-seal{background:radial-gradient(circle at 35% 30%,#b3191b,#740001 60%,#4d0001);border:3px solid #9b0b0c}
+.modal-content{background:linear-gradient(145deg,#fbf4e4,#ead7b7);border:2px solid #d4af37;max-height:90vh;overflow-y:auto;transition:transform .25s,opacity .25s}
+.modal-closed .modal-content{transform:scale(.92);opacity:0}
+.star{position:absolute;border-radius:50%;background:#f3d87a;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.star{animation:none}}
+        /* QR */
+        #qrcode img, #qrcode canvas {
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+        #custom-qr-preview {
+            max-width: 170px;
+            max-height: 170px;
+            margin: 0 auto;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        /* Canvas de fuegos artificiales */
+        #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* Tarjeta Principal destacada */
+        .main-window-card {
+            background: linear-gradient(145deg, #fbf4e4 0%, #ead7b7 100%);
+            border: 2px solid #d4af37;
+            box-shadow:
+                0 18px 40px -10px rgba(0, 0, 0, 0.78),
+                0 0 28px rgba(212, 175, 55, 0.28),
+                inset 0 0 36px rgba(139, 105, 52, 0.16);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .main-window-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1.5px dashed rgba(116, 0, 1, 0.32);
+            border-radius: 1.15rem;
+            pointer-events: none;
+        }
+
+        .main-window-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: #fff2b2;
+            box-shadow:
+                0 24px 46px -10px rgba(0, 0, 0, 0.85),
+                0 0 35px rgba(243, 216, 122, 0.45),
+                inset 0 0 36px rgba(139, 105, 52, 0.2);
+        }
+
+        /* Botón flotante de fuegos artificiales */
+        .floating-spell-btn {
+            background: linear-gradient(135deg, #740001 0%, #9b0b0c 50%, #5a0001 100%);
+            border: 1.5px solid #f3d87a;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 18px rgba(212, 175, 55, 0.35);
+            transition: all 0.25s ease;
+        }
+        .floating-spell-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 26px rgba(243, 216, 122, 0.55);
+        }
+    </style>
 </head>
-<body>
-<div class="cv-page">
+<body class="font-sans antialiased selection:bg-hogwarts-crimson selection:text-hogwarts-goldLight">
 
-  <!-- ENCABEZADO -->
-  <header class="cv-header">
-    <div>
-      <h1 class="cv-name">Tu Nombre Aquí</h1>           <!-- CAMBIA esto -->
-      <p class="cv-role">Desarrollador Full Stack</p>    <!-- CAMBIA esto -->
+    <!-- Contenedor de estrellas y partículas mágicas -->
+    <div id="magic-sky" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Canvas de fuegos artificiales mágicos -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Contenedor Principal -->
+    <div class="relative z-10 max-w-3xl mx-auto px-4 pt-8 pb-24 sm:py-12 sm:pb-24">
+        <header class="text-center mb-8">
+            <p class="font-parchment text-xl text-hogwarts-goldLight">Una lechuza te trae un mensaje</p>
+            <h1 class="font-magic text-3xl sm:text-5xl font-extrabold mt-2">¡Feliz Año Nuevo 2027!</h1>
+        </header>
+
+        <!-- NUEVA ESTRUCTURA: 1 Ventana Principal + 4 Ventanas Secundarias (2x2) -->
+        <main class="space-y-6 sm:space-y-8">
+
+            <!-- VENTANA PRINCIPAL: Carta Oficial de Año Nuevo 2027 -->
+            <section>
+                <button onclick="openMainLetterModal()" class="main-window-card group w-full rounded-3xl p-7 sm:p-10 text-center flex flex-col items-center focus:outline-none">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-hogwarts-crimson/10 border border-hogwarts-crimson/25 text-hogwarts-crimson text-[11px] font-magic font-bold uppercase tracking-[0.2em] mb-4">
+                        <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+                        <span>Ventana Principal • Carta Oficial</span>
+                    </div>
+
+                    <div class="wax-seal w-20 h-20 rounded-full text-hogwarts-goldLight flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-xl">
+                        <span class="font-magic text-2xl font-extrabold tracking-tighter">H</span>
+                    </div>
+
+                    <h2 class="font-magic text-2xl sm:text-3xl font-extrabold text-hogwarts-ink leading-tight">
+                        Pergamino Real de Año Nuevo 2027
+                    </h2>
+
+                    <p class="font-parchment text-lg sm:text-xl text-[#4e3929] mt-2.5 max-w-lg leading-relaxed">
+                        Un mensaje especial de bienvenida y brindis bajo el cielo encantado de Hogwarts. Toca el sello para romper el lacre.
+                    </p>
+
+                    <div class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-hogwarts-crimson text-hogwarts-goldLight font-magic text-xs sm:text-sm tracking-wider group-hover:bg-[#b58c24] group-hover:text-white transition-all shadow-md">
+                        <i data-lucide="mail-open" class="w-4 h-4"></i>
+                        <span>Abrir Carta Principal</span>
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                </button>
+            </section>
+
+            <!-- Separador de Ventanas Secundarias -->
+            <div class="flex items-center justify-center gap-3 pt-1 opacity-85">
+                <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-hogwarts-gold/50"></span>
+                <span class="font-magic text-[11px] sm:text-xs uppercase tracking-[0.22em] text-hogwarts-goldLight">
+                    Ventanas Secundarias
+                </span>
+                <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-hogwarts-gold/50"></span>
+            </div>
+
+            <!-- CUADRÍCULA SIMÉTRICA 2x2 (4 Ventanas Secundarias) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+<button onclick="openModal('modal-musica')" class="main-window-card group rounded-3xl p-6 text-center flex flex-col items-center">
+    <i data-lucide="music" class="w-9 h-9 text-hogwarts-crimson mb-3"></i>
+    <h3 class="font-magic text-lg font-bold text-hogwarts-ink">Tu soundtrack mágico</h3>
+    <p class="font-parchment text-lg text-[#4e3929] my-2">Escanea el QR y que suene la fiesta.</p>
+    <div class="mt-auto px-4 py-2 rounded-xl bg-hogwarts-crimson text-hogwarts-goldLight text-xs font-magic">Abrir carta</div>
+</button>
+<button onclick="openModal('modal-frases')" class="main-window-card group rounded-3xl p-6 text-center flex flex-col items-center">
+    <i data-lucide="wand-2" class="w-9 h-9 text-hogwarts-crimson mb-3"></i>
+    <h3 class="font-magic text-lg font-bold text-hogwarts-ink">Hechizos y frases de Año Nuevo</h3>
+    <p class="font-parchment text-lg text-[#4e3929] my-2">Recarga energía con una frase mágica.</p>
+    <div class="mt-auto px-4 py-2 rounded-xl bg-hogwarts-crimson text-hogwarts-goldLight text-xs font-magic">Abrir carta</div>
+</button>
+<button onclick="openModal('modal-reto')" class="main-window-card group rounded-3xl p-6 text-center flex flex-col items-center">
+    <i data-lucide="scroll" class="w-9 h-9 text-hogwarts-crimson mb-3"></i>
+    <h3 class="font-magic text-lg font-bold text-hogwarts-ink">Reto mágico del 2027</h3>
+    <p class="font-parchment text-lg text-[#4e3929] my-2">Marca tus propósitos y llena la barra.</p>
+    <div class="mt-auto px-4 py-2 rounded-xl bg-hogwarts-crimson text-hogwarts-goldLight text-xs font-magic">Abrir carta</div>
+</button>
+<button onclick="openDeseoModal()" class="main-window-card group rounded-3xl p-6 text-center flex flex-col items-center">
+    <i data-lucide="sparkles" class="w-9 h-9 text-hogwarts-crimson mb-3"></i>
+    <h3 class="font-magic text-lg font-bold text-hogwarts-ink">Espejo de Oesed</h3>
+    <p class="font-parchment text-lg text-[#4e3929] my-2">Mira lo que más deseas.</p>
+                <div class="mt-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-hogwarts-crimson text-hogwarts-goldLight text-xs font-magic tracking-wider group-hover:bg-[#b58c24] group-hover:text-white transition-colors shadow-sm">
+                    <span>Abrir carta</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </div>
+            </button>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center">
+            <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-magic tracking-wider text-hogwarts-goldLight/90 bg-hogwarts-midnight/85 px-6 py-2.5 rounded-full border border-hogwarts-gold/40 shadow-lg">
+                <i data-lucide="sparkles" class="w-4 h-4 text-hogwarts-gold"></i>
+                <span>Travesura realizada • ¡Feliz Año Nuevo 2027!</span>
+            </div>
+        </footer>
     </div>
-    <div class="cv-avatar">TN</div>                      <!-- CAMBIA las iniciales -->
-  </header>
 
-  <!-- SOBRE MÍ -->
-  <section class="section">
-    <h2 class="section-title">Sobre mí</h2>
-    <p class="about-text">
-      Escribe aquí tu descripción personal. Habla de tu experiencia,
-      tus habilidades principales y lo que te apasiona de la tecnología.
-      Sé breve pero impactante, 3 a 5 oraciones es ideal.
-    </p>                                                 <!-- CAMBIA esto -->
-  </section>
+    <!-- Botón flotante para lanzar fuegos artificiales adicionales -->
+    <button onclick="launchFireworkBurst(5)" class="floating-spell-btn fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-full text-hogwarts-goldLight font-magic text-xs sm:text-sm font-bold tracking-wider active:scale-95">
+        <i data-lucide="wand-2" class="w-4 h-4"></i>
+        <span>¡Lanzar hechizo de Año Nuevo!</span>
+    </button>
 
-  <!-- VIDEO -->
-  <section class="section">
-    <h2 class="section-title">Video de presentación</h2>
-    <!--
-      PASOS:
-      1. Pon tu archivo .mp4 en la misma carpeta que este index.html
-      2. Cambia "mi-video.mp4" por el nombre de tu archivo
-    -->
-    <div class="video-wrapper">
-      <video controls>
-        <source src="mi-video.mp4" type="video/mp4">     <!-- CAMBIA el nombre del archivo -->
-        Tu navegador no soporta video.
-      </video>
+    <!-- ================= MODALES ================= -->
+
+    <!-- MODAL PRINCIPAL: Carta Oficial de Año Nuevo 2027 -->
+    <div id="modal-principal" class="modal-backdrop modal-closed fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#070812]/82 backdrop-blur-sm" onclick="handleBackdropClick(event, 'modal-principal')">
+        <div class="modal-content w-full max-w-lg rounded-3xl overflow-hidden text-hogwarts-ink">
+            <div class="bg-[#e8d9bc] px-5 py-3.5 flex items-center justify-between border-b border-hogwarts-gold/50">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-hogwarts-crimson"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-hogwarts-gold"></span>
+                    <span class="ml-1 text-xs font-magic font-bold uppercase tracking-wider text-hogwarts-ink">Pergamino Oficial • 2027</span>
+                </div>
+                <button onclick="closeModal('modal-principal')" class="p-1.5 rounded-full hover:bg-hogwarts-gold/25 text-hogwarts-ink transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-7 sm:p-9 text-center">
+                <div class="wax-seal w-16 h-16 mx-auto rounded-full text-hogwarts-goldLight flex items-center justify-center mb-4">
+                    <i data-lucide="crown" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-magic text-2xl sm:text-3xl font-extrabold text-hogwarts-ink">¡Feliz Año Nuevo 2027!</h3>
+                <p class="font-magic text-xs uppercase tracking-[0.2em] text-hogwarts-crimson mt-1">Desde el Gran Comedor de Hogwarts</p>
+
+                <div class="mt-5 p-5 rounded-2xl bg-white/65 border border-hogwarts-gold/45 font-parchment text-lg text-[#3b291d] leading-relaxed space-y-3 text-left sm:text-center">
+                    <p>
+                        Al caer la medianoche y encenderse el cielo con mil destellos, te envío este pergamino encantado para desearte un <strong>2027 extraordinario</strong>.
+                    </p>
+                    <p>
+                        Que cada día traiga la valentía de un león, la sabiduría para elegir tus propios caminos, grandes alegrías junto a quienes quieres y toda la magia que mereces.
+                    </p>
+                    <p class="italic font-semibold text-hogwarts-crimson">
+                        ¡Levantemos nuestras copas de cerveza de mantequilla por un nuevo año inolvidable! 🥂✨
+                    </p>
+                </div>
+
+                <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="launchFireworkBurst(6); launchGoldenSparks();" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-hogwarts-crimson hover:bg-hogwarts-crimsonDark text-hogwarts-goldLight font-magic text-xs tracking-wider shadow-lg transition-all active:scale-95">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>¡Brindar con fuegos artificiales!</span>
+                    </button>
+                    <button onclick="closeModal('modal-principal')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white/80 hover:bg-white border border-hogwarts-gold/60 text-hogwarts-ink font-magic text-xs tracking-wider transition-all">
+                        <span>Explorar las 4 ventanas</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
-    <p class="video-caption">Presentación personal</p>  <!-- CAMBIA esto -->
-  </section>
 
-  <!-- PROYECTOS -->
-  <section class="section">
-    <h2 class="section-title">Proyectos</h2>
-    <div class="projects-grid">
-
-      <!-- PROYECTO 1 — CAMBIA o duplica este bloque para más proyectos -->
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-icon">📦</div>
-          <p class="project-name">Nombre del Proyecto</p>       <!-- CAMBIA -->
-        </div>
-        <p class="project-desc">Descripción breve de lo que hace el proyecto y su impacto.</p> <!-- CAMBIA -->
-        <div class="project-tags">
-          <span class="tag">React</span>                        <!-- CAMBIA tecnologías -->
-          <span class="tag">Node.js</span>
-          <span class="tag">PostgreSQL</span>
-        </div>
-        <a href="#" class="project-link">Ver proyecto →</a>     <!-- CAMBIA el enlace -->
-      </div>
-
-      <!-- PROYECTO 2 -->
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-icon">💳</div>
-          <p class="project-name">Nombre del Proyecto</p>
-        </div>
-        <p class="project-desc">Descripción breve de lo que hace el proyecto y su impacto.</p>
-        <div class="project-tags">
-          <span class="tag">Express</span>
-          <span class="tag">MongoDB</span>
-        </div>
-        <a href="#" class="project-link">Ver proyecto →</a>
-      </div>
-
-      <!-- PROYECTO 3 -->
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-icon">📊</div>
-          <p class="project-name">Nombre del Proyecto</p>
-        </div>
-        <p class="project-desc">Descripción breve de lo que hace el proyecto y su impacto.</p>
-        <div class="project-tags">
-          <span class="tag">Vue.js</span>
-          <span class="tag">Python</span>
-        </div>
-        <a href="#" class="project-link">Ver proyecto →</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="cv-footer">
-    <span>tucorreo@email.com</span>                      <!-- CAMBIA -->
-    <div class="contact-links">
-      <a href="#">LinkedIn</a>                           <!-- CAMBIA el enlace -->
-      <a href="#">GitHub</a>                             <!-- CAMBIA el enlace -->
-    </div>
-  </footer>
-
+    <!-- MODAL 1: Tu Soundtrack Mágico (Spotify QR) -->
+<div id="modal-musica" class="modal-backdrop modal-closed fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#070812]/80" onclick="handleBackdropClick(event, 'modal-musica')">
+  <div class="modal-content w-full max-w-md rounded-3xl p-7 text-center text-hogwarts-ink">
+    <h3 class="font-magic text-2xl font-extrabold mb-4">Tu soundtrack mágico</h3>
+    <div class="font-parchment text-lg space-y-3"><div id="qrcode"></div><img id="custom-qr-preview" class="hidden" alt="Tu código QR">
+<a id="spotify-link" target="_blank" rel="noopener" class="inline-block px-4 py-2 rounded-xl border border-hogwarts-gold bg-white/70 font-magic text-xs">Abrir playlist</a>
+<input id="spotify-input" type="url" placeholder="Pega el enlace de tu playlist" class="w-full rounded-xl border border-hogwarts-gold px-3 py-2 text-base">
+<button onclick="updateSpotify()" class="px-4 py-2 rounded-xl border border-hogwarts-gold bg-white/70 font-magic text-xs">Usar este enlace</button>
+<p id="spotify-msg" class="text-base" role="status"></p>
+<label class="block text-base">O sube la imagen de tu QR<input type="file" accept="image/*" onchange="loadCustomQR(event)" class="block w-full text-sm mt-1"></label></div>
+    <button onclick="closeModal('modal-musica')" class="mt-6 px-6 py-3 rounded-2xl bg-hogwarts-crimson text-hogwarts-goldLight font-magic text-xs">Cerrar</button>
+  </div>
 </div>
+<div id="modal-frases" class="modal-backdrop modal-closed fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#070812]/80" onclick="handleBackdropClick(event, 'modal-frases')">
+  <div class="modal-content w-full max-w-md rounded-3xl p-7 text-center text-hogwarts-ink">
+    <h3 class="font-magic text-2xl font-extrabold mb-4">Hechizos y frases</h3>
+    <div class="font-parchment text-lg space-y-3"><p id="frase" class="italic text-xl" aria-live="polite">Pulsa el botón para recibir tu frase.</p><button onclick="nuevaFrase()" class="px-4 py-2 rounded-xl border border-hogwarts-gold bg-white/70 font-magic text-xs">Lanzar otro hechizo</button></div>
+    <button onclick="closeModal('modal-frases')" class="mt-6 px-6 py-3 rounded-2xl bg-hogwarts-crimson text-hogwarts-goldLight font-magic text-xs">Cerrar</button>
+  </div>
+</div>
+<div id="modal-reto" class="modal-backdrop modal-closed fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#070812]/80" onclick="handleBackdropClick(event, 'modal-reto')">
+  <div class="modal-content w-full max-w-md rounded-3xl p-7 text-center text-hogwarts-ink">
+    <h3 class="font-magic text-2xl font-extrabold mb-4">Reto mágico del 2027</h3>
+    <div class="font-parchment text-lg space-y-3"><label class="flex gap-3 items-center text-left"><input type="checkbox" class="reto w-5 h-5 accent-[#740001]" onchange="updateReto()">Aprender algo nuevo cada mes</label><label class="flex gap-3 items-center text-left"><input type="checkbox" class="reto w-5 h-5 accent-[#740001]" onchange="updateReto()">Llamar a alguien que extraño</label><label class="flex gap-3 items-center text-left"><input type="checkbox" class="reto w-5 h-5 accent-[#740001]" onchange="updateReto()">Terminar un proyecto pendiente</label><label class="flex gap-3 items-center text-left"><input type="checkbox" class="reto w-5 h-5 accent-[#740001]" onchange="updateReto()">Dedicar tiempo a lo que me gusta</label><label class="flex gap-3 items-center text-left"><input type="checkbox" class="reto w-5 h-5 accent-[#740001]" onchange="updateReto()">Agradecer algo cada semana</label><div class="h-3 rounded-full bg-black/10 overflow-hidden"><div id="bar" class="h-full bg-hogwarts-crimson transition-all" style="width:0"></div></div><p id="bar-text" role="status">0 de 5 retos</p></div>
+    <button onclick="closeModal('modal-reto')" class="mt-6 px-6 py-3 rounded-2xl bg-hogwarts-crimson text-hogwarts-goldLight font-magic text-xs">Cerrar</button>
+  </div>
+</div>
+<div id="modal-deseo" class="modal-backdrop modal-closed fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#070812]/80" onclick="handleBackdropClick(event, 'modal-deseo')">
+  <div class="modal-content w-full max-w-md rounded-3xl p-7 text-center text-hogwarts-ink">
+    <h3 class="font-magic text-2xl font-extrabold mb-4">Espejo de Oesed</h3>
+    <div class="font-parchment text-lg space-y-3"><p>En este espejo se ve un 2027 con salud, buenos amigos y sueños cumplidos.</p></div>
+    <button onclick="closeModal('modal-deseo')" class="mt-6 px-6 py-3 rounded-2xl bg-hogwarts-crimson text-hogwarts-goldLight font-magic text-xs">Cerrar</button>
+  </div>
+</div>
+<script>
+        const defaultSpotifyUrl = "https://open.spotify.com/";
+
+        function generateQR(url) {
+            document.getElementById("spotify-link").href = url;
+            const box = document.getElementById("qrcode");
+            box.innerHTML = "";
+            box.classList.remove("hidden");
+            document.getElementById("custom-qr-preview").classList.add("hidden");
+            if (window.QRCode) new QRCode(box, { text: url, width: 170, height: 170 });
+        }
+        function updateSpotify() {
+            const url = document.getElementById("spotify-input").value.trim();
+            const ok = url.startsWith("https://open.spotify.com/");
+            if (ok) generateQR(url);
+            document.getElementById("spotify-msg").textContent = ok ? "Enlace actualizado." : "Pega un enlace que empiece con https://open.spotify.com/";
+        }
+        function loadCustomQR(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const img = document.getElementById("custom-qr-preview");
+            img.src = URL.createObjectURL(file);
+            img.classList.remove("hidden");
+            document.getElementById("qrcode").classList.add("hidden");
+        }
+        function createMagicSky() {
+            const sky = document.getElementById("magic-sky");
+            for (let i = 0; i < 70; i++) {
+                const s = document.createElement("span");
+                const size = Math.random() * 2 + 1;
+                s.className = "star";
+                s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${size}px;height:${size}px;animation-delay:${Math.random()*3}s`;
+                sky.appendChild(s);
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+        const frases = ["Que tu luz brille incluso en las noches más largas.", "Cada página de 2027 está en blanco: escríbela con valor.", "La mejor magia es la que compartes.", "Un pequeño paso hoy también es un gran hechizo.", "Que no te falten motivos para celebrar."];
+        let ultima = -1;
+        function nuevaFrase() {
+            let i;
+            do { i = Math.floor(Math.random() * frases.length); } while (i === ultima);
+            ultima = i;
+            document.getElementById("frase").textContent = frases[i];
+        }
+        function updateReto() {
+            const all = document.querySelectorAll(".reto");
+            const n = document.querySelectorAll(".reto:checked").length;
+            document.getElementById("bar").style.width = (n / all.length * 100) + "%";
+            document.getElementById("bar-text").textContent = n === all.length ? "¡Reto completado!" : `${n} de ${all.length} retos`;
+            if (n === all.length) launchFireworkBurst(5);
+        }
+
+        window.addEventListener("load", () => {
+            createMagicSky();
+            generateQR(defaultSpotifyUrl);
+            initFireworks();
+        });
+
+        // Sistema de Fuegos Artificiales Mágicos en Canvas
+        const fwCanvas = document.getElementById("fireworks-canvas");
+        const fwCtx = fwCanvas.getContext("2d");
+        let rockets = [];
+        let particles = [];
+        const magicColors = [
+            "#f3d87a", // Dorado
+            "#d4af37", // Oro Hogwarts
+            "#2ecc71", // Esmeralda
+            "#e74c3c", // Carmesí
+            "#e5e7eb", // Plateado
+            "#60a5fa"  // Azul mágico
+        ];
+
+        function resizeFireworksCanvas() {
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeFireworksCanvas);
+
+        class Rocket {
+            constructor(targetX) {
+                this.x = targetX !== undefined ? targetX : Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1;
+                this.y = fwCanvas.height;
+                this.vy = -(Math.random() * 4 + 9.5);
+                this.vx = (Math.random() - 0.5) * 1.8;
+                this.targetY = Math.random() * fwCanvas.height * 0.42 + fwCanvas.height * 0.1;
+                this.color = magicColors[Math.floor(Math.random() * magicColors.length)];
+                this.trail = [];
+            }
+
+            update() {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 6) this.trail.shift();
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.14;
+
+                if (this.vy >= -0.5 || this.y <= this.targetY) {
+                    this.explode();
+                    return false;
+                }
+                return true;
+            }
+
+            draw() {
+                fwCtx.beginPath();
+                if (this.trail.length > 0) {
+                    fwCtx.moveTo(this.trail[0].x, this.trail[0].y);
+                    for (let p of this.trail) {
+                        fwCtx.lineTo(p.x, p.y);
+                    }
+                }
+                fwCtx.strokeStyle = this.color;
+                fwCtx.lineWidth = 2;
+                fwCtx.stroke();
+            }
+
+            explode() {
+                const count = 48 + Math.floor(Math.random() * 28);
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                    const speed = Math.random() * 4.5 + 1.2;
+                    particles.push(new Particle(this.x, this.y, Math.cos(angle) * speed, Math.sin(angle) * speed, this.color));
+                }
+            }
+        }
+
+        class Particle {
+            constructor(x, y, vx, vy, color) {
+                this.x = x;
+                this.y = y;
+                this.vx = vx;
+                this.vy = vy;
+                this.color = color;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.014 + 0.012;
+                this.size = Math.random() * 2.2 + 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.055;
+                this.vx *= 0.98;
+                this.vy *= 0.98;
+                this.alpha -= this.decay;
+                return this.alpha > 0;
+            }
+
+            draw() {
+                fwCtx.save();
+                fwCtx.globalAlpha = Math.max(0, this.alpha);
+                fwCtx.beginPath();
+                fwCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                fwCtx.fillStyle = this.color;
+                fwCtx.shadowBlur = 10;
+                fwCtx.shadowColor = this.color;
+                fwCtx.fill();
+                fwCtx.restore();
+            }
+        }
+
+        function launchFireworkBurst(count = 3) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    rockets.push(new Rocket());
+                }, i * 180);
+            }
+        }
+
+        function animateFireworks() {
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+            rockets = rockets.filter(r => {
+                r.draw();
+                return r.update();
+            });
+
+            particles = particles.filter(p => {
+                p.draw();
+                return p.update();
+            });
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        function initFireworks() {
+            resizeFireworksCanvas();
+            animateFireworks();
+            launchFireworkBurst(3);
+            setInterval(() => {
+                if (rockets.length < 4) {
+                    rockets.push(new Rocket());
+                }
+            }, 1900);
+        }
+
+        // Abrir Ventana Principal con ráfaga de fuegos artificiales
+        function openMainLetterModal() {
+            openModal('modal-principal');
+            launchFireworkBurst(4);
+        }
+
+        // Funciones para Modales
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+            requestAnimationFrame(() => m.classList.remove("modal-closed"));
+        }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add("modal-closed");
+            m.classList.remove("flex");
+            m.classList.add("hidden");
+        }
+        function handleBackdropClick(event, id) {
+            if (event.target.id === id) closeModal(id);
+        }
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.flex").forEach(m => closeModal(m.id));
+        });
+        function launchGoldenSparks() {
+            for (let i = 0; i < 90; i++) {
+                const a = Math.random() * Math.PI * 2, v = Math.random() * 6 + 1;
+                particles.push(new Particle(fwCanvas.width / 2, fwCanvas.height / 2, Math.cos(a) * v, Math.sin(a) * v, "#f3d87a"));
+            }
+        }
+
+        // Espejo de Oesed con chispas doradas y fuegos artificiales
+        function openDeseoModal() {
+            openModal('modal-deseo');
+            setTimeout(() => {
+                launchGoldenSparks();
+                launchFireworkBurst(5);
+            }, 220);
+        }
+    </script>
 </body>
 </html>
